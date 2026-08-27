@@ -1,0 +1,355 @@
+.contactSection {
+  position: relative;
+  width: 100vw;
+  background-color: var(--bg-primary);
+}
+
+.pinContainer {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.sceneContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Cinematic Fragmentation Typography */
+.introTypographyWrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 1000px; /* For 3D text fragmentation */
+}
+
+.buildTypographyWrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: none;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.introTextLine {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 10rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  line-height: 0.9;
+  display: flex;
+  justify-content: center;
+  letter-spacing: -0.02em;
+}
+
+/* Editorial Floating CTA */
+.editorialCtaWrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.editorialCta {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  text-align: center;
+  letter-spacing: -0.02em;
+}
+
+.editorialCta:hover {
+  color: var(--red-primary);
+  transform: scale(1.05);
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 40px rgba(200, 16, 30, 0.4);
+}
+
+/* Fix for overlapping elements */
+.forceHidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+/* Outro Links */
+.outroLinks {
+  margin-top: 4rem;
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  z-index: 20;
+}
+
+.magneticLink {
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.magneticLink::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 1px;
+  background-color: var(--red-primary);
+  transition: width 0.3s ease;
+}
+
+.magneticLink:hover {
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.magneticLink:hover::after {
+  width: 100%;
+}
+
+/* Form Container */
+.formContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 100;
+  background: rgba(5, 5, 5, 0.6);
+  backdrop-filter: blur(40px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.closeButton {
+  position: absolute;
+  top: 3rem;
+  right: 3rem;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 1rem;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.closeButton:hover {
+  color: var(--red-primary);
+  transform: rotate(90deg);
+}
+
+.contactForm {
+  width: 100%;
+  max-width: 500px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.formHeader {
+  margin-bottom: 1rem;
+}
+
+.formTitle {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.formInput, .formSelect, .formTextarea {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  padding: 0.8rem 0;
+  outline: none;
+  transition: all 0.4s ease;
+}
+
+.formSelect {
+  background-color: transparent;
+}
+.formSelect option {
+  background-color: var(--bg-primary);
+}
+
+.formTextarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.formInput:focus, .formSelect:focus, .formTextarea:focus {
+  border-bottom-color: var(--red-primary);
+  box-shadow: 0 10px 20px -10px rgba(200, 16, 30, 0.1);
+  padding-left: 0.5rem;
+}
+
+.formInput::placeholder, .formTextarea::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+.submitBtn {
+  align-self: stretch;
+  background: transparent;
+  border: 1px solid var(--text-primary);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 1.2rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  margin-top: 1rem;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.loadingBtn {
+  background: var(--red-primary) !important;
+  border-color: var(--red-primary) !important;
+  color: var(--text-primary) !important;
+  cursor: wait;
+}
+
+.errorMessage {
+  font-family: var(--font-body);
+  color: var(--red-primary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+/* Cinematic Success State */
+.successState {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.successMessage {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.9;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.successSub {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-top: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Final Footer */
+.finalFooter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.thankYouText {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 15vw, 12rem);
+  font-weight: 800;
+  line-height: 0.8;
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+}
+
+.nameText {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3vw, 2rem);
+  letter-spacing: 0.3em;
+  color: var(--red-primary);
+  text-transform: uppercase;
+}
+
+.descriptorText {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--text-secondary);
+  margin-top: 1.5rem;
+  text-transform: uppercase;
+}

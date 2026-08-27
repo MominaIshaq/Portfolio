@@ -1,0 +1,98 @@
+.heroContainer {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+.backgroundTextContainer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 1920px;
+  text-align: center;
+  z-index: 1;
+}
+
+.giantText {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 15vw, 10rem);
+  line-height: 0.8;
+  color: var(--red-primary);
+  text-transform: uppercase;
+  margin: 0;
+  white-space: nowrap;
+  letter-spacing: -0.04em;
+  display: flex;
+  flex-direction: column;
+}
+
+.textLine {
+  display: block;
+}
+
+.portraitContainer {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 85vh;
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.portrait {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: contrast(1.1) brightness(0.9) drop-shadow(0 20px 50px rgba(122, 0, 0, 0.3));
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
+}
+
+.metadata {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: clamp(1rem, 4vw, 4rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+  z-index: 3;
+  font-family: var(--font-body);
+  font-size: clamp(0.6rem, 1vw, 1rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.metaCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.metaColRight {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.star {
+  color: var(--red-primary);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+}

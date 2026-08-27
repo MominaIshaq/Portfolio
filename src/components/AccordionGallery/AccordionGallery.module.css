@@ -1,0 +1,272 @@
+.gallerySection {
+  width: 100vw;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  display: flex;
+  flex-direction: column;
+  padding: 8rem 0;
+  position: relative;
+  z-index: 5;
+}
+
+.sectionHeader {
+  padding: 0 5%;
+  margin-bottom: 4rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.sectionSubtitle {
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  max-width: 500px;
+}
+
+.accordionContainer {
+  display: flex;
+  width: 100vw;
+  height: 70vh; /* High enough to be a hero element */
+  max-height: 800px;
+  min-height: 500px;
+  background-color: var(--bg-primary);
+  overflow: hidden;
+  padding: 0 5%;
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  flex: 1; /* By default, equal small slices */
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--bg-secondary);
+  transition: flex 0.7s cubic-bezier(0.25, 1, 0.5, 1), transform 0.3s ease;
+  border: 1px solid var(--border-subtle);
+  transform: translateZ(0); /* Hardware acceleration */
+}
+
+/* Active Expanded State */
+.card.active {
+  flex: 10; /* Grow significantly larger than siblings */
+  cursor: default;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.bgImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.5s ease, filter 0.5s ease, transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  opacity: 0.5;
+  filter: grayscale(80%) brightness(0.6);
+  transform: scale(1.1);
+}
+
+.card.active .bgImage {
+  opacity: 1;
+  filter: grayscale(0%) brightness(1);
+  transform: scale(1);
+}
+
+.card:hover:not(.active) .bgImage {
+  opacity: 0.7;
+  filter: grayscale(40%) brightness(0.8);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0) 100%);
+  pointer-events: none;
+}
+
+/* Vertical Title (Inactive State) */
+.verticalTitle {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform-origin: bottom center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  transition: opacity 0.3s ease, transform 0.5s ease;
+  pointer-events: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.card.active .verticalTitle {
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px);
+}
+
+/* Expanded Content (Active State) */
+.expandedContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s; /* Delay to wait for expansion */
+  pointer-events: none;
+}
+
+.card.active .expandedContent {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.yearBadge {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.heroDescription {
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.5;
+  margin-bottom: 2.5rem;
+}
+
+.actionRow {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.watchBtn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: color 0.3s ease;
+}
+
+.circleIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.watchBtn:hover .circleIcon {
+  border-color: var(--red-primary);
+  background-color: rgba(200, 16, 30, 0.1);
+  transform: scale(1.05);
+}
+
+.watchBtn:hover {
+  color: var(--red-primary);
+}
+
+.listBtn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+}
+
+.listBtn:hover {
+  color: var(--text-primary);
+}
+
+.listBtn .circleIcon {
+  width: 40px;
+  height: 40px;
+}
+
+@media (max-width: 1024px) {
+  .expandedContent {
+    padding: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .accordionContainer {
+    flex-direction: column;
+    height: 80vh;
+    padding: 0 20px;
+  }
+  
+  .verticalTitle {
+    writing-mode: horizontal-tb;
+    bottom: 50%;
+    transform: translate(-50%, 50%);
+    font-size: 1.2rem;
+  }
+  
+  .card.active .verticalTitle {
+    transform: translate(-50%, 50%) scale(0.9);
+  }
+  
+  .expandedContent {
+    padding: 2rem;
+  }
+  
+  .heroTitle {
+    font-size: 2.5rem;
+  }
+  
+  .heroDescription {
+    font-size: 1rem;
+    display: none; /* Hide on small screens for brevity */
+  }
+  
+  .actionRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
